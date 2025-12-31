@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Handover Document - Coordinator Role</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .document-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .header-section {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-card h3 {
+            color: #2c3e50;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-card p {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2980b9;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin: 20px 0 15px 0;
+        }
+        
+        h4 {
+            color: #34495e;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .status-active {
+            background-color: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .status-pending {
+            background-color: #fdebd0;
+            color: #f39c12;
+        }
+        
+        .status-completed {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+        
+        .priority-high {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .priority-medium {
+            color: #f39c12;
+            font-weight: 600;
+        }
+        
+        .priority-low {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        .note-box {
+            background-color: #fffde7;
+            border-left: 4px solid #ffd54f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .credentials-note {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .signature-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border: 1px dashed #bdc3c7;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .signature-line {
+            margin-top: 40px;
+            border-top: 1px solid #7f8c8d;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .toggle-btn {
+            background-color: #ecf0f1;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px 0 15px 0;
+        }
+        
+        .toggle-btn:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .collapsible-content {
+            display: block;
+        }
+        
+        .project-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .credential-box {
+            background-color: #e8f6f3;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border: 1px solid #a3e4d7;
+        }
+        
+        /* Improved bullet point styling */
+        ul, ol {
+            margin: 10px 0 15px 25px;
+            line-height: 1.7;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .project-details ul, .project-details ol {
+            margin-left: 20px;
+        }
+        
+        .note-box ul, .note-box ol, .warning-box ul, .warning-box ol {
+            margin-left: 20px;
+        }
+        
+        .flow-section {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .flow-step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            background-color: #3498db;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        @media print {
+            .btn, .toggle-btn {
+                display: none;
+            }
+            
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .document-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 13px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+            
+            .signature-area {
+                flex-direction: column;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-container">
+        <div class="header-section">
+            <h1>WORK HANDOVER DOCUMENT</h1>
+            <p class="subtitle">Coordinator Role - Comprehensive Transition Plan</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Prepared By</h3>
+                    <p id="prepared-by">Gurvinder Singh</p>
+                </div>
+                <div class="info-card">
+                    <h3>Primary Handover To</h3>
+                    <p id="handover-to">Sakshi Sharma</p>
+                </div>
+                <div class="info-card">
+                    <h3>Leave Period</h3>
+                    <p id="leave-period">January 01, 2026 to January 08, 2026</p>
+                </div>
+                <div class="info-card">
+                    <h3>Document Version</h3>
+                    <p>1.0 | December 31, 2025</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note-box">
+            <p><strong>Note:</strong> This document contains confidential information. Please handle with care and do not share outside authorized personnel.</p>
+        </div>
+        
+        <div class="section">
+            <h2>1. Credentials & Access Handover</h2>
+            
+            <div class="credentials-note">
+                <p><strong>Security Note:</strong> All credentials have been shared securely. Please maintain confidentiality.</p>
+            </div>
+            
+            <h3>A. System Credentials</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>System/Platform</th>
+                        <th>Serial/ID Number</th>
+                        <th>Password</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Desktop</td>
+                        <td>SS</td>
+                        <td>admin91m</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile</td>
+                        <td>8929898914</td>
+                        <td>000000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>2. Active Projects Details</h2>
+            
+            <div class="project-details">
+                <h3>Project 1: NRA GLOBAL SERVICES (TwoPay)</h3>
+                <p><strong>Client:</strong> Mr. Syed Bojle Islam</p>
+                <p><strong>Contact:</strong> 9059780000, apisereerwevicesnra@gmail.com</p>
+                <p><strong>Project Details:</strong> Web + Android Mobile Application (B2B & B2C) - Find services details on mail on which you already in CC</p>
+                <p><strong>Contract Value:</strong> ₹1,00,000</p>
+                
+                <div class="flow-section">
+                    <h4>Project Timeline & Flow:</h4>
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Initial Requirement:</strong> Client requested B2B web application with Admin and Retailer panels
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Current Status:</strong> Client has been given B2B web application but services not working as per direction. Discussion with Mr. Gupta on 29/12/2025 decided to board client with partner panel (Toshani) while our service is still under development
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Client's Business Goal:</strong> Get AEPS and DMT services activated immediately as client has registered company as private label. Also needs B2C panel and application for travel services
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Key Challenges:</strong>
+                            <ul>
+                                <li>Our B2B services not operational</li>
+                                <li>B2C development timeline 1.5-2 months</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="credential-box">
+                    <h4>Website: https://twopay.in</h4>
+                    <p><strong>Admin Credentials:</strong></p>
+                    <ul>
+                        <li>User ID: BOS-1205</li>
+                        <li>Password: 12345</li>
+                    </ul>
+                    <p><strong>Retailer Credentials:</strong></p>
+                    <ul>
+                        <li>User ID: BOS-1206</li>
+                        <li>Password: 12345</li>
+                    </ul>
+                </div>
+                
+                <h4>Current Situation & Actions Taken:</h4>
+                <ul>
+                    <li>Client wants AEPS and DMT activated immediately</li>
+                    <li>Asked for B2C panel and application for travel services</li>
+                    <li>Timeline explained: 1.5-2 months for both B2B completion and B2C software+APK</li>
+                    <li>Client agreed to timeline but requested immediate onboarding on old B2B panel (partner panel)</li>
+                    <li>Client requested travel services (Flight/Bus) under B2C to share with customers</li>
+                    <li>Discussed with Mr. Gupta - Decision: First onboard on old panel, then proceed with other details</li>
+                    <li>On 30/12/2025: Mailed Manohar (Toshani onboarding team) for client onboarding with required services</li>
+                    <li>They shared prerequisites - client has provided 4 out of 6 fields</li>
+                    <li>Pending fields: Signature Verification and Video KYC</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Video KYC Requirement:</h4>
+                    <p>Client needs to say in video KYC: <strong>"Main Toshani ke saath kaam kar raha/rahi hoon."</strong></p>
+                    <p>This has been communicated to Mr. Gupta (Need to take update on this)</p>
+                </div>
+                
+                <h4>Additional Client Requests (26-12-2025):</h4>
+                <ul>
+                    <li>Pan creation API - NSDL not onboarding new clients, will take time</li>
+                    <li>Insurance creation API - Not available currently, need to explore</li>
+                    <li>Client understands and agreed to process these later</li>
+                </ul>
+                
+                <h4>Partner Contact Details:</h4>
+                <div class="credential-box">
+                    <p><strong>Company:</strong> Toshani</p>
+                    <p><strong>Contact Person:</strong> Manohar</p>
+                    <p><strong>Mobile:</strong> +91 9805500827</p>
+                </div>
+            </div>
+            
+            <!-- <button class="toggle-btn" onclick="toggleSection('project2')">Show/Hide Project 2 Details</button> -->
+            <!-- <div id="project2" class="collapsible-content" style="display:none; margin-top:15px;"> -->
+                <div class="project-details">
+                    <h3>Project 2: FINGAIN DIGI SOLUTION SERVICES LIMITED (JustPe)</h3>
+                    <p><strong>Company Name:</strong> FINGAIN DIGI SOLUTION SERVICES LIMITED (Justpe)</p>
+                    <p><strong>Client:</strong> Justpe</p>
+                    <p><strong>Email:</strong> justpe2024@gmail.com</p>
+                    <p><strong>Contact No.:</strong> +91 8115286606</p>
+                    <p><strong>Project Cost:</strong> INR 1,85,000 + INR 33,300 (GST)</p>
+                    <p><strong>Payment Status:</strong> Partial payment of INR 17,762 received on 03/10/2025 in our company's RBL Bank official account no. 408181898902 under UTR No. 67612210183</p>
+                    <p><strong>Project Details:</strong> Web + Android Mobile Application (B2B & B2C)</p>
+                    
+                    <h4>Project Status:</h4>
+                    <ul>
+                        <li>On 21/11/2025: Client onboarded and credentials provided</li>
+                        <li>B2B panel given but B2C not ready</li>
+                        <li>Note: Client's main workflow is D2C, not familiar with B2B</li>
+                    </ul>
+                    
+                    <div class="credential-box">
+                        <h4>Website: justpe.co</h4>
+                        <p><strong>Admin Credentials:</strong></p>
+                        <ul>
+                            <li>User ID: BOS-1137</li>
+                            <li>Password: 12345</li>
+                        </ul>
+                        <p><strong>Retailer Credentials:</strong></p>
+                        <ul>
+                            <li>User ID: BOS-1142</li>
+                            <li>Password: 12345</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Client Additional Request:</h4>
+                    <ul>
+                        <li>System requirement: When retailer receives amount through QR, device speaker should announce "Received ₹100 in wallet"</li>
+                        <li>Quoted ₹40,000 for this feature</li>
+                        <li>Client has family emergency, will connect later for further development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>3. Pending Tasks & Action Items</h2>
+            
+            <h3>TwoPay (NRA Global Services) - Priority Tasks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Description</th>
+                        <th>Assigned To</th>
+                        <th>Priority</th>
+                        <th>Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TASK-TP-001</td>
+                        <td>Follow up on TwoPay onboarding with Toshani partner panel for B2B</td>
+                        <td>Sakshi Sharma</td>
+                        <td><span class="priority-high">High</span></td>
+                        <td>Immediate</td>
+                    </tr>
+                    <tr>
+                        <td>TASK-TP-002</td>
+                        <td>Get update from Gupta Sir on Video KYC requirement "Main Toshani ke saath kaam kar raha/rahi hoon" - Should we proceed?</td>
+                        <td>Sakshi Sharma</td>
+                        <td><span class="priority-high">High</span></td>
+                        <td>ASAP</td>
+                    </tr>
+                    <tr>
+                        <td>TASK-TP-003</td>
+                        <td>Follow-up on availability of Bus and Flight services on B2C application</td>
+                        <td>Sakshi Sharma</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>Ongoing</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>JustPe - Pending Tasks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Description</th>
+                        <th>Assigned To</th>
+                        <th>Priority</th>
+                        <th>Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TASK-JP-001</td>
+                        <td>Follow up with client after family emergency resolved for QR announcement feature development</td>
+                        <td>Sakshi Sharma</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>When client reconnects</td>
+                    </tr>
+                    <tr>
+                        <td>TASK-JP-002</td>
+                        <td>Monitor B2B usage and provide support as client is D2C focused</td>
+                        <td>Sakshi Sharma</td>
+                        <td><span class="priority-low">Low</span></td>
+                        <td>Ongoing</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Team-wise Pending Development Work</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Web Status</th>
+                        <th>Mobile Status</th>
+                        <th>Developer</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Promo Code</strong></td>
+                        <td>Retailer-side view and cashback completed. Internal logic pending: validation, duplication prevention, API mapping</td>
+                        <td>Pending - API side incomplete</td>
+                        <td>Backend: Narendra<br>Android: Annu</td>
+                        <td><span class="priority-high">High</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flight Module</strong></td>
+                        <td>Round Trip, Multi-City, Category fares pending</td>
+                        <td>Round Trip, Multi-City, Category fares pending</td>
+                        <td>Backend: Narendra<br>Android: Annu</td>
+                        <td><span class="priority-high">High</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Restrictions & Access Control</strong></td>
+                        <td>Active/inactive validation, Retailer access control</td>
+                        <td>Active/inactive validation, Retailer access control</td>
+                        <td>Backend: Narendra</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reports</strong></td>
+                        <td>GST and TDS reports pending</td>
+                        <td>GST and TDS reports pending</td>
+                        <td>Backend: Narendra<br>Android: Annu</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Notifications & Alerts</strong></td>
+                        <td>-</td>
+                        <td>API creation for APK integration pending (API Side Pending)</td>
+                        <td>Android: Annu</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Developer Specific Tasks:</h4>
+            <div class="note-box">
+                <p><strong>Annu Satija (Android Developer):</strong></p>
+                <ul>
+                    <li>Flight cancellation – pending (service charges and validations)</li>
+                    <li>Flight commission charges (currently working)</li>
+                    <li>Notifications and alerts (API Side Pending)</li>
+                    <li>Downloadable reports</li>
+                </ul>
+                
+                <p><strong>Narendra Yadav (Backend Developer):</strong></p>
+                <ul>
+                    <li>Cleanup and creation of module menus</li>
+                    <li>Flight-related backend work</li>
+                    <li>Promo code implementation: Validations, Duplication restrictions, Data fetching with mapped services (currently working)</li>
+                </ul>
+                
+                <p><strong>Shubhang Mishra (Frontend Developer):</strong></p>
+                <ul>
+                    <li>Designing Figma mockups for SeeMyTrip Dashboard for D2C panel (customer.bos.center)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>4. Regular Responsibilities Checklist</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Frequency</th>
+                        <th>Details/Process</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Daily Standup</td>
+                        <td>Daily</td>
+                        <td>Task for the day with team</td>
+                    </tr>
+                    <tr>
+                        <td>Team Reporting</td>
+                        <td>Daily</td>
+                        <td>Submit to Naim sir by EOD</td>
+                    </tr>
+                    <tr>
+                        <td>Client Updates</td>
+                        <td>Daily</td>
+                        <td>Submit to Rajnish Sir</td>
+                    </tr>
+                    <tr>
+                        <td>Client Reports</td>
+                        <td>Daily</td>
+                        <td>On Your Excel Sheet with updates</td>
+                    </tr>
+                    <tr>
+                        <td>IT Team Coordination</td>
+                        <td>Daily</td>
+                        <td>Mediate discussions, document decisions, Flows and formats validations</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>5. Emergency Contact Protocol</h2>
+            
+            <div class="warning-box">
+                <h3>⚠️ Important Contacts & Escalation Path</h3>
+                <ul>
+                    <li><strong>For Changes or Requests of Client and Issues:</strong> First contact Gupta Sir for decisions</li>
+                    <li><strong>For Technical Issues:</strong> Coordinate with respective developers or (Take Guidence from Naim Sir)</li>
+                    <li><strong>For Partner Panel (Toshani):</strong> Manohar - +91 9805500827</li>
+                </ul>
+                <p><strong>Reporting Structure:</strong></p>
+                <ul>
+                    <li>Daily reports to Naim Sir</li>
+                    <li>Client updates to Rajnish Sir</li>
+                    <li>Technical coordination with developers</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- <div class="section">
+            <h2>6. Handover Sign-off</h2>
+            
+            <div class="signature-area">
+                <div class="signature-box">
+                    <h3>Handed Over By</h3>
+                    <p>Guru</p>
+                    <p>Coordinator</p>
+                    <div class="signature-line"></div>
+                    <p>Signature</p>
+                    <p>Date: December 30, 2025</p>
+                </div>
+                
+                <div class="signature-box">
+                    <h3>Accepted By (Primary)</h3>
+                    <p>Sakshi Sharma</p>
+                    <p>Backup Coordinator</p>
+                    <div class="signature-line"></div>
+                    <p>Signature</p>
+                    <p>Date: ________________</p>
+                </div>
+            </div>
+        </div> -->
+        
+        <div class="footer">
+            <p>This document is valid for the handover period from <strong>January 01, 2026</strong> to <strong>January 08, 2026</strong>.</p>
+            <p>For any clarifications before my last working day (December 31, 2025), please contact me.</p>
+            <p style="margin-top: 10px;"><strong>Document Version:</strong> 1.0 | <strong>Last Updated:</strong> December 30, 2025</p>
+        </div>
+        
+        <!-- <div style="text-align: center; margin-top: 25px;">
+            <button class="btn" onclick="window.print()">Print Document</button>
+            <button class="btn" onclick="showAllSections()" style="background-color: #27ae60; margin-left: 10px;">Show All Sections</button>
+            <button class="btn" onclick="hideAllSections()" style="background-color: #f39c12; margin-left: 10px;">Hide Extra Sections</button>
+        </div>
+    </div> -->
+
+    <script>
+        // Show all collapsible sections
+        // function showAllSections() {
+        //     const sections = document.querySelectorAll('.collapsible-content');
+        //     sections.forEach(section => {
+        //         section.style.display = 'block';
+        //     });
+        //     document.getElementById('project2').style.display = 'block';
+        //     alert('All sections are now visible.');
+        // }
+        
+        // // Hide all collapsible sections
+        // function hideAllSections() {
+        //     document.getElementById('project2').style.display = 'none';
+        //     alert('Extra sections hidden. Only main content visible.');
+        // }
+        
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        }
+        
+        // Make tables sortable
+        document.addEventListener('DOMContentLoaded', function() {
+            const tables = document.querySelectorAll('table');
+            tables.forEach(table => {
+                const headers = table.querySelectorAll('th');
+                headers.forEach((header, index) => {
+                    header.style.cursor = 'pointer';
+                    header.addEventListener('click', () => {
+                        sortTable(table, index);
+                    });
+                });
+            });
+            
+            // Auto-hide second project details initially
+            document.getElementById('project2').style.display = 'none';
+        });
+        
+        function sortTable(table, columnIndex) {
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            const isAscending = !table.getAttribute('data-sort-asc');
+            
+            rows.sort((a, b) => {
+                const aText = a.cells[columnIndex].textContent.trim();
+                const bText = b.cells[columnIndex].textContent.trim();
+                
+                if (isAscending) {
+                    return aText.localeCompare(bText);
+                } else {
+                    return bText.localeCompare(aText);
+                }
+            });
+            
+            // Remove existing rows
+            rows.forEach(row => tbody.removeChild(row));
+            
+            // Add sorted rows
+            rows.forEach(row => tbody.appendChild(row));
+            
+            // Toggle sort direction
+            table.setAttribute('data-sort-asc', isAscending ? 'true' : '');
+        }
+    </script>
+</body>
+</html>
